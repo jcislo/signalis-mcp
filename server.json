@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.jcislo/signalis-mcp",
+  "description": "Pay-per-call global + AI-business intelligence for AI agents. USDC on Base via x402.",
+  "repository": {
+    "url": "https://github.com/jcislo/signalis-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "version_detail": {
+    "version": "1.0.0"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "signalis-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "PRIVATE_KEY",
+          "description": "EVM wallet private key (0x-prefixed) with USDC on Base Mainnet. Required to pay a live Signalis API for the 5 paid tools. Free tools (brief, index, sample, latest, feedback) require no key; without a key the paid tools surface the 402 price terms instead of paying.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        },
+        {
+          "name": "SIGNALIS_API_URL",
+          "description": "Override the Signalis API base URL (default: https://api.signalis.dev)",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

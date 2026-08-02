@@ -1,0 +1,53 @@
+{
+  "name": "signalis-mcp",
+  "version": "1.0.1",
+  "description": "MCP server for Signalis \u2014 pay-per-call global intelligence for AI agents: Master Intelligence digests with narratives and signals, plus AI-business Pulse narratives, historical digests, and raw scraped content. Pay per call with USDC on Base via x402.",
+  "type": "module",
+  "homepage": "https://signalis.dev",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "signalis-mcp": "build/index.js"
+  },
+  "files": [
+    "build"
+  ],
+  "scripts": {
+    "build": "tsc && chmod +x build/index.js",
+    "prepare": "npm run build",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "mcpName": "io.github.jcislo/signalis-mcp",
+  "keywords": [
+    "mcp",
+    "signalis",
+    "intelligence",
+    "narratives",
+    "news",
+    "pulse",
+    "x402",
+    "base",
+    "usdc",
+    "agents"
+  ],
+  "author": "jcislo",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.0",
+    "@x402/fetch": "^2.5.0",
+    "@x402/evm": "^2.4.0",
+    "viem": "^2.0.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^20.0.0",
+    "tsx": "^4.19.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jcislo/signalis-mcp.git"
+  },
+  "bugs": "https://github.com/jcislo/signalis-mcp/issues"
+}

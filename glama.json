@@ -1,0 +1,10 @@
+{
+  "name": "signalis-mcp",
+  "description": "MCP server for Signalis — pay-per-call global intelligence for AI agents. Master Intelligence digests with narratives, signals, and markdown analysis, plus an AI-business Pulse layer (active narratives, narrative detail, historical digests, raw scraped content). Pay per call with USDC on Base via x402. 5 free tools + 5 paid.",
+  "maintainers": ["jcislo"],
+  "homepage": "https://signalis.dev",
+  "repository": "https://github.com/jcislo/signalis-mcp",
+  "license": "MIT",
+  "categories": ["news", "intelligence", "data", "x402", "crypto"],
+  "tags": ["mcp", "signalis", "intelligence", "narratives", "news", "pulse", "x402", "base", "usdc", "agents"]
+}

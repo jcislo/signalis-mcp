@@ -1,0 +1,29 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      privateKey:
+        type: string
+        description: >-
+          EVM wallet private key (0x-prefixed hex) with USDC on Base Mainnet.
+          Used for x402 micropayments ($0.01–$0.03 per paid tool call).
+          Free tools (get_brief, get_index, get_sample, get_latest, submit_feedback) require no key.
+          Without a key, paid tools return the 402 price terms instead of paying.
+          Get USDC on Base at https://coinbase.com or bridge from other chains.
+      signalisApiUrl:
+        type: string
+        description: "Override Signalis API base URL (default: https://api.signalis.dev)"
+        default: "https://api.signalis.dev"
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "signalis-mcp@latest"],
+      env: {
+        ...(config.privateKey ? { PRIVATE_KEY: config.privateKey } : {}),
+        ...(config.signalisApiUrl ? { SIGNALIS_API_URL: config.signalisApiUrl } : {})
+      }
+    })
+  exampleConfig:
+    privateKey: "0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80"
+    signalisApiUrl: "https://api.signalis.dev"
